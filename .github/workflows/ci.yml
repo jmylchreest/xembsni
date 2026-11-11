@@ -53,3 +53,6 @@ jobs:
       # Run under a throwaway X server and D-Bus session so the X/SNI
       # integration tests actually execute rather than skipping.
       - run: xvfb-run -a dbus-run-session -- cargo test --workspace
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
